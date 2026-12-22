@@ -1172,6 +1172,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 /* Maydonlar */
 #app label,#sheet label{display:block;font-size:14.5px;font-weight:600;margin:0 0 12px}
 #app label:last-child{margin-bottom:0}
+#app .u-w2>label{margin-bottom:12px}
 #app label.u-sb{display:flex;font-size:16px;font-weight:650;margin:0;cursor:pointer}
 #app :is(input:not([type=range],[type=checkbox],[type=file]),textarea,select),#sheet :is(input:not([type=range],[type=checkbox],[type=file]),textarea,select),.u-mo{display:block;width:100%;margin-top:6px;border:0;border-radius:15px;background:var(--fld);padding:13px 15px;font:500 16px/1.4 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);outline:0;min-height:49px;-webkit-appearance:none;appearance:none}
 :where(#app) .u-mo{background:var(--fld);padding:13px 15px;font:500 16px/1.4 'IBM Plex Sans',system-ui,sans-serif}
@@ -1257,7 +1258,7 @@ body:not([data-nv]) #nv{display:none}
 .u-dots button:active::before{transform:scale(1.25)}
 #app input.u-nm{margin:0!important;padding:4px 0!important;min-height:36px!important;background:none!important;font-weight:700!important;border-radius:0!important;text-overflow:ellipsis}
 #app input.u-nm:focus{box-shadow:0 2px 0 var(--b)!important}
-.u-sk{padding:10px 12px 10px 16px}
+.u-sk{padding:10px 12px 10px 16px;gap:8px}
 .u-sk{position:relative}
 .u-sk .u-ib{display:none;position:absolute;right:10px;top:50%;margin-top:-20px;width:44px;height:40px;background:var(--fld)}
 .u-sk.ed .u-ib,.u-sk .u-ib:focus-visible{display:grid}
@@ -1385,7 +1386,7 @@ html[lang=ru] .u-seg>button{font-size:13.5px;letter-spacing:-.01em}
 .u-wm .u-row{justify-content:space-between;margin-bottom:20px}
 .u-wm .u-seg{padding:3px}
 .u-wm .u-seg>button{min-height:38px;min-width:44px;padding:4px 11px}
-.u-wm h1{font-size:clamp(31px,9.750vw,38px);line-height:1.04;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.u-wm h1{font-size:clamp(31px,9.750vw,38px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
 .u-wm h1 span{display:inline-block}
 .u-shp{position:relative;min-height:0;display:grid;place-items:center;padding:14px 0 6px}
 .u-shp>div{position:relative;width:calc(794px*var(--k));height:calc(1122px*var(--k));transform:rotate(-3deg)}
@@ -1455,13 +1456,14 @@ html[lang=ru] .u-seg>button{font-size:13.5px;letter-spacing:-.01em}
 .u-st .u-ft{grid-column:1;grid-row:3;padding:28px 18px;background:none;max-width:520px}
 .u-shp{grid-column:2;grid-row:1/5}
 }
+@media(min-width:1280px){.u-w2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.u-w2>*{min-width:0}}
 
 /* Chop etish: faqat varaq qoladi */
 @media print{
 body::before,#mn,#nv,#pvh,#sheet,#toast,#start,#bigx{display:none!important}
 :root,html[data-theme],body{color-scheme:light!important;background:#fff!important;min-height:0!important}
 #app,#pv,#view,#mlv,#wrap,#mlw{display:block!important;position:static!important;width:auto!important;height:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;visibility:visible!important;background:none!important}
-#pages,#mld{display:block!important;transform:none!important;width:auto!important}
+#pages,#mld{display:block!important;transform:none!important;width:auto!important;padding:0!important}
 #pages .cv{--shd:none!important;margin:0!important;border-radius:0!important;break-after:page}
 #pages .cv.t49{overflow:clip!important}
 #pages .cv:last-child{break-after:auto}
@@ -2158,7 +2160,7 @@ men(){const more=moreO||['tg','li','ot'].some(k=>fv(D[k])||(txOn()&&fv(txGet(k))
   `<div class="u-card">${fS('profil','O‘zim haqimda','2–3 jumla: tajribangiz, kuchli tomonlaringiz va maqsadingiz','',4)}</div>`+
   (more?`<div class="u-card">${fS('tg','Telegram','@foydalanuvchi_nomi','autocapitalize="off"')}${fS('li','LinkedIn','linkedin.com/in/…','inputmode="url" autocapitalize="off"')}${fS('ot','Otasining ismi','Rahimovna','autocomplete="additional-name"')}</div>`:`<button class="u-add" data-a="more">${ic('plus')}Telegram, LinkedIn, otasining ismi</button>`)}},
 ish(o){const a=items('exp').sort((x,y)=>(ok(y[0].s)?y[0].s:'').localeCompare(ok(x[0].s)?x[0].s:''));return {t:SNM.ish,r:bulb('ish'),f:'talim',b:txNote()+(a.length||o!=null?`<p class="u-p">Oxirgi ish joyingiz birinchi turadi.</p>`:`<p class="u-p">Ish, amaliyot yoki loyihangizni qo‘shing. Tajribangiz bo‘lmasa, bu bo‘lim CV’da chiqmaydi.</p>`)+listH('exp',a,o)+`<button class="u-add" data-a="add:exp">${ic('plus')}Ish joyi qo‘shish</button>`+(a.length||o!=null?'':`<div class="u-card u-ls" style="margin-top:10px"><div class="u-li"><span class="u-g1">Tajribam yo‘q</span>${swt('nox',D.nox,'Tajribam yo‘q')}</div></div>`)}},
-ish1(i){return {t:'ish',del:1,b:`<div class="u-card">${fI('exp',i,'t','Lavozim')}${fI('exp',i,'o','Tashkilot')}<div class="u-two">${mo(i,'s','Boshlangan')}${mo(i,'e','Tugagan')}</div></div><div class="u-card">${fI('exp',i,'p','Nima ish qildingiz?',{ta:6})}<small>Har qatorda bitta natija yozing.</small></div>`}},
+ish1(i){return {t:'ish',del:1,b:`<div class="u-card"><div class="u-w2">${fI('exp',i,'t','Lavozim')}${fI('exp',i,'o','Tashkilot')}</div><div class="u-two">${mo(i,'s','Boshlangan')}${mo(i,'e','Tugagan')}</div></div><div class="u-card">${fI('exp',i,'p','Nima ish qildingiz?',{ta:6})}<small>Har qatorda bitta natija yozing.</small></div>`}},
 talim(o){return {t:SNM.talim,r:bulb('talim'),f:'kon',b:txNote()+listH('edu',items('edu'),o)+`<button class="u-add" data-a="add:edu">${ic('plus')}O‘qish joyi qo‘shish</button>`}},
 talim1(i){const r=D.edu[i],S=f=>rowShow('edu',r,f),need=r.lv==='tug'&&!r.sh;return {t:'talim',del:1,b:`<div class="u-card">${selO('Daraja',`data-k="edu" data-i="${i}" data-f="lv"`,r.lv,EDL)}${fI('edu',i,'t','Yo‘nalish')}${fI('edu',i,'o','O‘quv muassasasi')}<div class="u-two">${fI('edu',i,'y1','Boshlangan yili')}${fI('edu',i,'y2',eCur(r)?'Tugash yili (taxminiy)':'Tugagan yili')}</div>${S('cur')?`<label class="chk"><input type="checkbox" data-k="edu" data-i="${i}" data-f="cur"${r.cur?' checked':''}><span>Hozir shu yerda o‘qiyapman</span></label>`:''}</div><div class="u-card">${S('sh')?`<div class="u-lb" style="margin-bottom:12px">O‘qish shakli${r.lv==='tug'?'':' (ixtiyoriy)'}<div class="u-seg u-mv u-4"${need?' data-need="1"':''} role="group">${EDS.slice(1).map(([k,l])=>`<button data-a="edsh:${i}:${k}" class="${r.sh===k?'on':''}" aria-pressed="${r.sh===k}">${l}</button>`).join('')}</div>${need?'<div class="u-er">Tugallanmagan oliy uchun majburiy: ish beruvchi qaysi vaqtda ishlay olishingizni shundan biladi.</div>':''}</div>`:''}${S('shc')?`<label class="chk"><input type="checkbox" data-k="edu" data-i="${i}" data-f="shc"${r.shc?' checked':''}><span>O‘qish shaklini CV’da ko‘rsatish</span></label>`:''}${fI('edu',i,'gpa','O‘rtacha baho, GPA (ixtiyoriy)')}${fI('edu',i,'aw','Grant yoki mukofot (ixtiyoriy)')}</div>`}},
 kon(){return {t:SNM.kon,r:bulb('kon'),f:'til',b:txNote()+`<div class="u-newsk"><input id="nsk" aria-label="Yangi ko‘nikma" placeholder="Ko‘nikma yozing, masalan Excel" enterkeyhint="done" maxlength="80"><button data-a="addsk" aria-label="Qo‘shish">${ic('plus')}</button></div>`+D.sk.map((r,i)=>fv(r.t)?skH(r,i):'').join('')+`<div class="u-card u-ls"><div class="u-li"><span class="u-g1">Darajani CV’da ko‘rsatish</span>${swt('sklv',!D.skNo,'Darajani CV’da ko‘rsatish')}</div></div>`}},
@@ -2214,7 +2216,7 @@ function thumbs(){const els=[...document.querySelectorAll('#mn .tw')];if(!els.le
 /* CV varag'i: avval haqiqiy o'lchamda teriladi, keyin ekranga moslab kichraytiriladi */
 function render(){const p=$('#pages');p.style.transform='none';zl=0;let n=lay();while(D.fit&&n>1&&zl<3){zl++;n=lay()}pgN=n;pgOK=1;fit();live()}
 function fit(){const v=$('#view'),p=$('#pages'),w=$('#wrap');if(!p.children.length)return;const cs=getComputedStyle(v),X=v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),Y=v.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),h=V==='dizayn'&&!wide()&&!SB.hasAttribute('data-big'),k=h?Math.min(X/794,Y/1122):Math.min(1,X/794);
-  p.style.transform=`scale(${k})`;w.style.width=p.offsetWidth*k+'px';w.style.height=(p.offsetHeight-(h?0:16))*k+'px'}
+  p.style.paddingInline=h?Math.max(0,(X/k-794)/2)+'px':'';p.style.transform=`scale(${k})`;w.style.width=p.offsetWidth*k+'px';w.style.height=(p.offsetHeight-(h?0:16))*k+'px'}
 function mldoc(){const d=docK()||'ml';$('#mld').innerHTML=d==='th'?docTH():d==='ar'?docAR():docML();mlfit()}
 function mlfit(){const m=$('#mld'),w=$('#mlw'),k=Math.min(1,$('#mlv').clientWidth/794);if(!m.children.length)return;m.style.transform=`scale(${k})`;w.style.width=794*k+'px';w.style.height=m.offsetHeight*k+'px'}
 
@@ -2302,7 +2304,7 @@ function nav(v,i=null,o={}){
   if(!o.pop){const top=SH||(history.state&&(history.state.sh||history.state.big)),rep=o.rep||top||(v===pv&&i===VI);if(SH)shut(1);SB.removeAttribute('data-big');try{history[rep?'replaceState':'pushState']({v,i,p:top?pv:rep?(history.state||{}).p:pv},'')}catch(e){HOK=0}}
   V=v;VI=i;if(SEC.includes(v))HSV=v;if(v==='dizayn'&&pv!=='gal')STR=[];
   $('#start').hidden=v!=='start';if(v==='start'){SB.dataset.v='start';SB.dataset.pp='';delete SB.dataset.nv;ST.on()}else{ST.off();lss(FK,'1');draw({a:1})}
-  const top=o.pop&&SY[v]&&!/1$/.test(v)?SY[v]:0,s2=w?$('#mn'):document.scrollingElement;s2.scrollTop=top;
+  const top=o.pop&&SY[v]&&!/1$/.test(v)?SY[v]:0,s2=w?$('#mn'):document.scrollingElement;s2.scrollTop=top;if(v==='dizayn'&&pv!=='dizayn'&&pv!=='gal')$('#view').scrollLeft=0;
   if(w&&secR(v)&&i!=null){const e=$('#mn [data-op]');if(e)e.scrollIntoView({block:'nearest'})}
   if(!o.first){const h=v==='start'?$('#start h1'):[...$('#mn').querySelectorAll('.u-hd h2')].pop();if(h)try{h.focus({preventScroll:true})}catch(e){}}}
 let HSV='';

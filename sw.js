@@ -1,5 +1,5 @@
 // CV Studio service worker: ilovani internetsiz ishlatish uchun
-const CACHE='cvstudio-v3.4.2';
+const CACHE='cvstudio-v3.4.3';
 const FONTS='cvstudio-fonts-1'; // shriftlar nomi tarkibidan olinadi, versiyalar orasida saqlanadi
 const FILES=['./','index.html','manifest.webmanifest','gc.js','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 const UI_FONTS=['fonts/d60fe850d1.woff2','fonts/69ec309900.woff2','fonts/d8b4e62dbb.woff2'];
